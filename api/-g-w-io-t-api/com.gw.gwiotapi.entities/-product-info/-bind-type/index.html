@@ -44,7 +44,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-1.8.0        </div>
+1.10.0        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true"
@@ -108,7 +108,7 @@
   <div class="breadcrumbs"><a href="../../../../index.html">GWIoTApi</a><span class="delimiter">/</span><a href="../../index.html">com.gw.gwiotapi.entities</a><span class="delimiter">/</span><a href="../index.html">ProductInfo</a><span class="delimiter">/</span><span class="current">BindType</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Bind</span><wbr></wbr><span><span>Type</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">enum </span><a href="index.html">BindType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="index.html">ProductInfo.BindType</a><span class="token operator">&gt; </span></div><p class="paragraph">设备联网功能 用2字节二进制数表示支持的配网/联网功能,每个位代表一种配网/联网的能力。 PC产测软件从固件上读取<strong>设备联网功能码</strong>,生成设备二维码标签。(==讨论==) PC产测软件将<strong>设备联网功能码</strong>回传云端，以便今后的扩展应用</p><div class="table--container"><table><thead><tr><th>位</th><th>配网方式</th><th>版本</th><th>备注</th></tr></thead><tbody><tr><td>0</td><td>Smartlink</td><td>1.0</td><td>智能联机 （7601Wifi模块）</td></tr><tr><td>1</td><td>声波1.0</td><td>1.0</td><td>声波配网 （海思、联咏、国科）</td></tr><tr><td>2</td><td>AP</td><td>1.0</td></tr><tr><td>3</td><td>Simpeconfig</td><td>1.0</td></tr><tr><td>4</td><td>蓝牙</td><td>1.0</td></tr><tr><td>5</td><td>二维码</td><td>1.0</td></tr><tr><td>6</td><td>4G配网绑定</td><td>1.0</td><td>设备通知APP走4G配网绑定</td></tr><tr><td>7</td><td>声波2.0</td><td>2.0</td></tr><tr><td>8</td><td>支持2.4G wifi</td><td>2.0</td></tr><tr><td>9</td><td>支持5G wifi</td><td>2.0</td></tr><tr><td>10</td><td>4G设备支持APN设置</td><td>2.0</td></tr><tr><td>11</td><td>4G优先(双模设备)</td><td>2.0</td></tr><tr><td>12</td><td>预留扩展</td><td></td></tr><tr><td>13</td><td>4G设备(外置卡)</td><td>2.0</td></tr><tr><td>14</td><td>4G设备(内置卡)</td><td>2.0</td></tr><tr><td>15</td><td>设备存在有线网口</td><td>2.0</td></tr></tbody></table></div></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="index.html">BindType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="index.html">ProductInfo.BindType</a><span class="token operator">&gt; </span></div><p class="paragraph">设备联网功能 用2字节二进制数表示支持的配网/联网功能,每个位代表一种配网/联网的能力。 PC产测软件从固件上读取<strong>设备联网功能码</strong>,生成设备二维码标签。(==讨论==) PC产测软件将<strong>设备联网功能码</strong>回传云端，以便今后的扩展应用</p><div class="table--container"><table><thead><tr><th>位</th><th>配网方式</th><th>版本</th><th>备注</th></tr></thead><tbody><tr><td>0</td><td>Smartlink</td><td>1.0</td><td>智能联机 （7601Wifi模块）</td></tr><tr><td>1</td><td>声波1.0</td><td>1.0</td><td>声波配网 （海思、联咏、国科）</td></tr><tr><td>2</td><td>AP</td><td>1.0</td></tr><tr><td>3</td><td>Simpeconfig</td><td>1.0</td></tr><tr><td>4</td><td>蓝牙</td><td>1.0</td></tr><tr><td>5</td><td>二维码</td><td>1.0</td></tr><tr><td>6</td><td>4G配网绑定</td><td>1.0</td><td>设备通知APP走4G配网绑定</td></tr><tr><td>7</td><td>声波2.0</td><td>2.0</td></tr><tr><td>8</td><td>支持2.4G wifi</td><td>2.0</td></tr><tr><td>9</td><td>支持5G wifi</td><td>2.0</td></tr><tr><td>10</td><td>4G设备支持APN设置</td><td>2.0</td></tr><tr><td>11</td><td>4G优先(双模设备)</td><td>2.0</td></tr><tr><td>12</td><td>预留扩展</td><td></td></tr><tr><td>13</td><td>4G设备(外置卡)</td><td>2.0</td></tr><tr><td>14</td><td>4G设备(内置卡)</td><td>2.0</td></tr><tr><td>15</td><td>设备存在有线网口</td><td>2.0</td></tr></tbody></table></div></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="ENTRY">Entries</button></div>
@@ -377,23 +377,61 @@
         </div>
       </div>
       <div data-togglable="PROPERTY">
-        <h2 class="tableheader">Properties</h2>
-        <div class="table"><a data-name="-1228193753%2FProperties%2F491975536" anchor-label="entries" id="-1228193753%2FProperties%2F491975536" data-filterable-set=":shared/commonMain"></a>
+        <h2 class="tableheader">Companion properties</h2>
+        <div class="table"><a data-name="1496158282%2FProperties%2F491975536" anchor-label="entries" id="1496158282%2FProperties%2F491975536" data-filterable-set=":shared/commonMain"></a>
           <div class="table-row table-row_content" data-filterable-current=":shared/commonMain" data-filterable-set=":shared/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="entries.html"><span><span>entries</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1228193753%2FProperties%2F491975536"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1496158282%2FProperties%2F491975536"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="entries.html">entries</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.enums/-enum-entries/index.html">EnumEntries</a><span class="token operator">&lt;</span><a href="index.html">ProductInfo.BindType</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a representation of an immutable list of all enum entries, in the order they're declared.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="entries.html">entries</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.enums/-enum-entries/index.html">EnumEntries</a><span class="token operator">&lt;</span><a href="index.html">ProductInfo.BindType</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns an immutable <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.enums/-enum-entries/index.html">kotlin.enums.EnumEntries</a> list containing the constants of this enum type, in the order they're declared.</p></div></div></div>
                 </div>
               </div>
             </div>
           </div>
-<a data-name="-917999110%2FProperties%2F491975536" anchor-label="rawValue" id="-917999110%2FProperties%2F491975536" data-filterable-set=":shared/commonMain"></a>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Companion functions</h2>
+        <div class="table"><a data-name="-887282824%2FFunctions%2F491975536" anchor-label="valueOf" id="-887282824%2FFunctions%2F491975536" data-filterable-set=":shared/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":shared/commonMain" data-filterable-set=":shared/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="value-of.html"><span>value</span><wbr></wbr><span><span>Of</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-887282824%2FFunctions%2F491975536"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="value-of.html"><span class="token function">valueOf</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">ProductInfo.BindType</a></div><div class="brief "><p class="paragraph">Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1738869316%2FFunctions%2F491975536" anchor-label="values" id="1738869316%2FFunctions%2F491975536" data-filterable-set=":shared/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":shared/commonMain" data-filterable-set=":shared/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="values.html"><span><span>values</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1738869316%2FFunctions%2F491975536"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="values.html"><span class="token function">values</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="index.html">ProductInfo.BindType</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns an array containing the constants of this enum type, in the order they're declared.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-917999110%2FProperties%2F491975536" anchor-label="rawValue" id="-917999110%2FProperties%2F491975536" data-filterable-set=":shared/commonMain"></a>
           <div class="table-row table-row_content" data-filterable-current=":shared/commonMain" data-filterable-set=":shared/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
@@ -404,40 +442,6 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="raw-value.html">rawValue</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div data-togglable="FUNCTION">
-        <h2 class="tableheader">Functions</h2>
-        <div class="table"><a data-name="-1005431595%2FFunctions%2F491975536" anchor-label="valueOf" id="-1005431595%2FFunctions%2F491975536" data-filterable-set=":shared/commonMain"></a>
-          <div class="table-row table-row_content" data-filterable-current=":shared/commonMain" data-filterable-set=":shared/commonMain">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="value-of.html"><span>value</span><wbr></wbr><span><span>Of</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1005431595%2FFunctions%2F491975536"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="value-of.html"><span class="token function">valueOf</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">ProductInfo.BindType</a></div><div class="brief "><p class="paragraph">Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)</p></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="1824131745%2FFunctions%2F491975536" anchor-label="values" id="1824131745%2FFunctions%2F491975536" data-filterable-set=":shared/commonMain"></a>
-          <div class="table-row table-row_content" data-filterable-current=":shared/commonMain" data-filterable-set=":shared/commonMain">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="values.html"><span><span>values</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1824131745%2FFunctions%2F491975536"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="values.html"><span class="token function">values</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="index.html">ProductInfo.BindType</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns an array containing the constants of this enum type, in the order they're declared.</p></div></div></div>
                 </div>
               </div>
             </div>

@@ -44,7 +44,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-1.8.0        </div>
+1.10.0        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true"
@@ -108,7 +108,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">GWIoTApi</a><span class="delimiter">/</span><a href="../index.html">com.gw.gwiotapi</a><span class="delimiter">/</span><span class="current">GWIoT</span></div>
   <div class="cover ">
     <h1 class="cover"><span>GWIo</span><wbr></wbr><span><span>T</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">GWIoT</a> : <a href="../../com.gw.gwiotapi.components.sub/-i-initialize-dispatcher-component/index.html">IInitializeDispatcherComponent</a>, <a href="../../com.gw.gwiotapi.components.sub/-i-bind-api-component/index.html">IBindApiComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-plugin-config-component/index.html">IPluginConfigComponent</a>, <a href="../../com.gw.gwiotapi.components.sub/-i-plugin-component/index.html">IPluginComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-props-component/index.html">IPropsComponent</a>, <a href="../../com.gw.gwiotapi.components.sub/-i-album-component/index.html">IAlbumComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-http-service-component/index.html">IHttpServiceComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-dev-manger-component/index.html">IDevMangerComponent</a>, <a href="../../com.gw.gwiotapi.components.sub/-i-dev-share-component/index.html">IDevShareComponent</a>, <a href="../../com.gw.gwiotapi.components.sub/-i-dev-upgrade-component/index.html">IDevUpgradeComponent</a>, <a href="../../com.gw.gwiotapi.components.sub/-i-dev-check-upgrade-component/index.html">IDevCheckUpgradeComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-account-register-component/index.html">IAccountRegisterComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-account-manager-component/index.html">IAccountManagerComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-host-account-service-component/index.html">IHostAccountServiceComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-push-notification-component/index.html">IPushNotificationComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-traffic-service-component/index.html">ITrafficServiceComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-cloud-service-component/index.html">ICloudServiceComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-helper-page-component/index.html">IHelperPageComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-q-r-code-component/index.html">IQRCodeComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-message-center-component/index.html">IMessageCenterComponent</a>, <a href="../../com.gw.gwiotapi.components.sub/-i-phone-content-component/index.html">IPhoneContentComponent</a>, <a href="../../com.gw.gwiotapi.components.sub/-i-player-component/index.html">IPlayerComponent</a>, <a href="../../com.gw.gwiotapi.components.sub/-i-multi-live-component/index.html">IMultiLiveComponent</a>, <a href="../../com.gw.gwiotapi.components.cross_platform/-i-page-lifecycle-component/index.html">IPageLifecycleComponent</a></div><p class="paragraph">GWIoT是开发者的使用入口，包含应用层开发所需要的所有接口。</p><p class="paragraph">所有的接口均以组件化接口/协议的方式实现，开发者通过对应组件对象按需使用相关方法/属性。</p><p class="paragraph">可以通过相关的组件对象GWIoT.xxxComp调用方法，也可以直接通过GWIoT对象调用。</p><p class="paragraph">例如，以下调用方式的效果是相同的。</p><p class="paragraph"><i>kotlin</i></p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val result = GWIoT.accountComp.login(account, password)<br>val result = GWIoT.login(account, password)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph"><i>swift</i></p><div class="sample-container"><pre><code class="block lang-swift" theme="idea">GWIoT.shared.accountComp.login(account: account, password: password) { result, error in<br>    // handle result<br>}<br>GWIoT.shared.login(account: account, password: password) { result, error in<br>    // handle result<br>}<br><br>// or use Concurrency<br>let result = try await GWIoT.shared.login(account: account, password: password)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><blockquote class="quotation"><p class="paragraph">更多关于各平台集成使用GWIoT说明请查阅<a href="https://github.com/reoqoo/gwiotapi">Github</a></p></blockquote></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">GWIoT</a> : <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-initialize-component/index.html">IGWInitializeComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-bind-component/index.html">IGWBindComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-plugin-config-component/index.html">IGWPluginConfigComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-plugin-component/index.html">IGWPluginComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-props-component/index.html">IGWPropsComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-album-component/index.html">IGWAlbumComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-http-service-component/index.html">IGWHttpServiceComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-dev-manager-component/index.html">IGWDevManagerComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-dev-share-component/index.html">IGWDevShareComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-dev-upgrade-component/index.html">IGWDevUpgradeComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-dev-check-upgrade-component/index.html">IGWDevCheckUpgradeComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-event-component/index.html">IGWEventComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-account-register-component/index.html">IGWAccountRegisterComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-account-manager-component/index.html">IGWAccountManagerComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-host-account-service-component/index.html">IGWHostAccountServiceComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-push-notification-component/index.html">IGWPushNotificationComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-traffic-service-component/index.html">IGWTrafficServiceComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-cloud-service-component/index.html">IGWCloudServiceComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-helper-page-component/index.html">IGWHelperPageComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-q-r-code-component/index.html">IGWQRCodeComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-message-center-component/index.html">IGWMessageCenterComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-phone-content-component/index.html">IGWPhoneContentComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-player-component/index.html">IGWPlayerComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-multi-live-component/index.html">IGWMultiLiveComponent</a>, <a href="../../com.gw.gwiotapi.components.pub/-i-g-w-page-lifecycle-component/index.html">IGWPageLifecycleComponent</a></div><p class="paragraph">GWIoT是开发者的使用入口，包含应用层开发所需要的所有接口。</p><p class="paragraph">所有的接口均以组件化接口/协议的方式实现，开发者通过对应组件对象按需使用相关方法/属性。</p><p class="paragraph">可以通过相关的组件对象GWIoT.xxxComp调用方法，也可以直接通过GWIoT对象调用。</p><p class="paragraph">例如，以下调用方式的效果是相同的。</p><p class="paragraph"><em>kotlin</em></p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val result = GWIoT.accountComp.login(account, password)<br>val result = GWIoT.login(account, password)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph"><em>swift</em></p><div class="sample-container"><pre><code class="block lang-swift" theme="idea">GWIoT.shared.accountComp.login(account: account, password: password) { result, error in<br>    // handle result<br>}<br>GWIoT.shared.login(account: account, password: password) { result, error in<br>    // handle result<br>}<br><br>// or use Concurrency<br>let result = try await GWIoT.shared.login(account: account, password: password)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><blockquote class="quotation"><p class="paragraph">更多关于各平台集成使用GWIoT说明请查阅<a href="https://github.com/reoqoo/gwiotapi">Github</a></p></blockquote></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
@@ -125,7 +125,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="account-comp.html">accountComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.cross_platform/-i-account-manager-component/index.html">IAccountManagerComponent</a></div><div class="brief "><p class="paragraph">账号管理组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="account-comp.html">accountComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-account-manager-component/index.html">IGWAccountManagerComponent</a></div><div class="brief "><p class="paragraph">账号管理组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -140,7 +140,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="album-comp.html">albumComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.sub/-i-album-component/index.html">IAlbumComponent</a></div><div class="brief "><p class="paragraph">相册组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="album-comp.html">albumComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-album-component/index.html">IGWAlbumComponent</a></div><div class="brief "><p class="paragraph">相册组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -155,7 +155,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="bind-comp.html">bindComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.sub/-i-bind-api-component/index.html">IBindApiComponent</a></div><div class="brief "><p class="paragraph">绑定设备组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="bind-comp.html">bindComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-bind-component/index.html">IGWBindComponent</a></div><div class="brief "><p class="paragraph">绑定设备组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -170,7 +170,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="config-component.html">configComponent</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.cross_platform/-i-plugin-config-component/index.html">IPluginConfigComponent</a></div><div class="brief "><p class="paragraph">修改配置组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="config-component.html">configComponent</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-plugin-config-component/index.html">IGWPluginConfigComponent</a></div><div class="brief "><p class="paragraph">修改配置组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -185,7 +185,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="dev-manager-comp.html">devManagerComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.cross_platform/-i-dev-manger-component/index.html">IDevMangerComponent</a></div><div class="brief "><p class="paragraph">设备管理组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="dev-manager-comp.html">devManagerComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-dev-manager-component/index.html">IGWDevManagerComponent</a></div><div class="brief "><p class="paragraph">设备管理组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -200,7 +200,22 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="dev-share-comp.html">devShareComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.sub/-i-dev-share-component/index.html">IDevShareComponent</a></div><div class="brief "><p class="paragraph">设备分享组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="dev-share-comp.html">devShareComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-dev-share-component/index.html">IGWDevShareComponent</a></div><div class="brief "><p class="paragraph">设备分享组件</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1029059367%2FProperties%2F491975536" anchor-label="eventComp" id="1029059367%2FProperties%2F491975536" data-filterable-set=":shared/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":shared/commonMain" data-filterable-set=":shared/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="event-comp.html"><span>event</span><wbr></wbr><span><span>Comp</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1029059367%2FProperties%2F491975536"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="event-comp.html">eventComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-event-component/index.html">IGWEventComponent</a></div><div class="brief "><p class="paragraph">事件组件（AI 事件）</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -215,7 +230,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="http-service-comp.html">httpServiceComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.cross_platform/-i-http-service-component/index.html">IHttpServiceComponent</a></div><div class="brief "><p class="paragraph">网络服务组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="http-service-comp.html">httpServiceComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-http-service-component/index.html">IGWHttpServiceComponent</a></div><div class="brief "><p class="paragraph">网络服务组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -230,7 +245,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="initialize-comp.html">initializeComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.sub/-i-initialize-dispatcher-component/index.html">IInitializeDispatcherComponent</a></div><div class="brief "><p class="paragraph">初始化组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="initialize-comp.html">initializeComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-initialize-component/index.html">IGWInitializeComponent</a></div><div class="brief "><p class="paragraph">初始化组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -245,7 +260,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="msg-center-comp.html">msgCenterComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.cross_platform/-i-message-center-component/index.html">IMessageCenterComponent</a></div><div class="brief "><p class="paragraph">消息中心组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="msg-center-comp.html">msgCenterComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-message-center-component/index.html">IGWMessageCenterComponent</a></div><div class="brief "><p class="paragraph">消息中心组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -260,7 +275,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="page-lifecycle-comp.html">pageLifecycleComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.cross_platform/-i-page-lifecycle-component/index.html">IPageLifecycleComponent</a></div><div class="brief "><p class="paragraph">页面生命周期管理组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="page-lifecycle-comp.html">pageLifecycleComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-page-lifecycle-component/index.html">IGWPageLifecycleComponent</a></div><div class="brief "><p class="paragraph">页面生命周期管理组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -275,7 +290,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="player-comp.html">playerComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.sub/-i-player-component/index.html">IPlayerComponent</a></div><div class="brief "><p class="paragraph">播放器组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="player-comp.html">playerComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-player-component/index.html">IGWPlayerComponent</a></div><div class="brief "><p class="paragraph">播放器组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -290,7 +305,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="plugin-cfg-comp.html">pluginCfgComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.cross_platform/-i-plugin-config-component/index.html">IPluginConfigComponent</a></div><div class="brief "><p class="paragraph">插件组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="plugin-cfg-comp.html">pluginCfgComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-plugin-config-component/index.html">IGWPluginConfigComponent</a></div><div class="brief "><p class="paragraph">插件组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -305,7 +320,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="plugin-comp.html">pluginComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.sub/-i-plugin-component/index.html">IPluginComponent</a></div><div class="brief "><p class="paragraph">插件组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="plugin-comp.html">pluginComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-plugin-component/index.html">IGWPluginComponent</a></div><div class="brief "><p class="paragraph">插件组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -320,7 +335,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="prop-comp.html">propComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.cross_platform/-i-props-component/index.html">IPropsComponent</a></div><div class="brief "><p class="paragraph">获取/设置跟设备有关的属性/物模型/路径组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="prop-comp.html">propComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-props-component/index.html">IGWPropsComponent</a></div><div class="brief "><p class="paragraph">获取/设置跟设备有关的属性/物模型/路径组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -335,7 +350,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="push-notification-comp.html">pushNotificationComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.cross_platform/-i-push-notification-component/index.html">IPushNotificationComponent</a></div><div class="brief "><p class="paragraph">推送通知组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="push-notification-comp.html">pushNotificationComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-push-notification-component/index.html">IGWPushNotificationComponent</a></div><div class="brief "><p class="paragraph">推送通知组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -350,7 +365,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="qr-code-comp.html">qrCodeComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.cross_platform/-i-q-r-code-component/index.html">IQRCodeComponent</a></div><div class="brief "><p class="paragraph">二维码组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="qr-code-comp.html">qrCodeComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-q-r-code-component/index.html">IGWQRCodeComponent</a></div><div class="brief "><p class="paragraph">二维码组件</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -365,7 +380,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="register-comp.html">registerComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.cross_platform/-i-account-register-component/index.html">IAccountRegisterComponent</a></div><div class="brief "><p class="paragraph">账号注册服务组件</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="register-comp.html">registerComp</a><span class="token operator">: </span><a href="../../com.gw.gwiotapi.components.pub/-i-g-w-account-register-component/index.html">IGWAccountRegisterComponent</a></div><div class="brief "><p class="paragraph">账号注册服务组件</p></div></div></div>
                 </div>
               </div>
             </div>
