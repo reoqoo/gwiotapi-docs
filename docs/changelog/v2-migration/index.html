@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="zh" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>2.0 接口变更与迁移指南 | GWIoT</title><link rel="canonical" href="https://reoqoo.github.io/gwiotapi-docs/docs/changelog/v2-migration/"/><link rel="alternate" hreflang="zh" href="https://reoqoo.github.io/gwiotapi-docs/docs/changelog/v2-migration/"/><link rel="alternate" hreflang="en" href="https://reoqoo.github.io/gwiotapi-docs/docs/en/changelog/v2-migration/"/><link rel="alternate" hreflang="x-default" href="https://reoqoo.github.io/gwiotapi-docs/docs/changelog/v2-migration/"/><link rel="sitemap" href="/gwiotapi-docs/docs/sitemap-index.xml"/><link rel="shortcut icon" href="/gwiotapi-docs/docs/favicon.png" type="image/png"/><meta name="generator" content="Astro v7.3.8"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="2.0 接口变更与迁移指南"/><meta property="og:type" content="article"/><meta property="og:url" content="https://reoqoo.github.io/gwiotapi-docs/docs/changelog/v2-migration/"/><meta property="og:locale" content="zh"/><meta property="og:description" content="GWIoT SDK 2.0 相对 1.x 的对外接口变更清单、双端适配说明与自动化迁移检查项，面向 OEM 客户开发者及其 AI Agent。"/><meta property="og:site_name" content="GWIoT"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="GWIoT SDK 2.0 相对 1.x 的对外接口变更清单、双端适配说明与自动化迁移检查项，面向 OEM 客户开发者及其 AI Agent。"/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/gwiotapi-docs/docs/bundles/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/gwiotapi-docs/docs/bundles/common.BNk-VDN2.css"><script type="module" src="/gwiotapi-docs/docs/bundles/page.cNngjUgL.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">跳转到内容</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="header astro-by6fddyj"><div class="title-wrapper sl-flex astro-by6fddyj"><a href="/gwiotapi-docs/docs/" class="site-title sl-flex astro-6rvad3va"><img class="light:sl-hidden print:hidden astro-6rvad3va" alt="GWIoT" src="/gwiotapi-docs/docs/bundles/gwiot-lockup-dark.9tsBfvWB.png" width="465" height="133"><img class="dark:sl-hidden print:block astro-6rvad3va" alt="GWIoT" src="/gwiotapi-docs/docs/bundles/gwiot-lockup-light.iTTY7CLN.png" width="465" height="133"><span class="sr-only astro-6rvad3va" translate="no">GWIoT</span></a></div><div class="sl-flex print:hidden astro-by6fddyj"><site-search class="astro-by6fddyj astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;搜索&quot;}"><button data-open-modal disabled aria-label="搜索" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">搜索</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="搜索" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">取消</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/gwiotapi-docs/docs/bundles/Search.astro_astro_type_script_index_0_lang.BUBpt59c.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-by6fddyj"><div class="sl-flex social-icons astro-by6fddyj"></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">选择主题</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">深色</option><option value="light" class="astro-2z5xp7gb">浅色</option><option value="auto" selected class="astro-2z5xp7gb">自动</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><nav class="lang-switch astro-lsc3ieks" aria-label="选择语言"><span class="lang-switch__opt astro-lsc3ieks" aria-current="true" lang="zh" title="中文" aria-label="中文">中文</span><a class="lang-switch__opt astro-lsc3ieks" href="/gwiotapi-docs/docs/en/changelog/v2-migration/" hreflang="en" lang="en" title="English" aria-label="English">EN</a></nav></div></div></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="主要"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">菜单</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module">function e(){let e=document.getElementById(`sl-group-index-links`);if(!e?.textContent)return;let t;try{t=JSON.parse(e.textContent)}catch{return}for(let e of document.querySelectorAll(`nav.sidebar details > summary`)){let n=e.querySelector(`:scope > .group-label`);if(!n||n.tagName===`A`)continue;let r=(n.querySelector(`.large`)??n).textContent?.trim()??``,i=t[r];if(!i)continue;let a=e.parentElement,o=document.createElement(`a`);for(o.className=`group-label sidebar-group-link`,o.href=i;n.firstChild;)o.append(n.firstChild);n.replaceWith(o),e.classList.add(`sidebar-group-linked`);let s=document.createElement(`span`);s.className=`sidebar-group-toggle`,s.setAttribute(`aria-hidden`,`true`);let c=e.querySelector(`:scope > svg.caret`);e.insertBefore(s,c),o.addEventListener(`click`,e=>{e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(e.preventDefault(),a instanceof HTMLDetailsElement&&(a.open=!1,queueMicrotask(()=>{a.open=!0})),location.assign(o.href))})}}e();</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><sl-sidebar-state-persist data-hash="1i54wly" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">GWIoT 文档</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">概览</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/overview/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概述</span></a></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/overview/architecture/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">接口分层</span></a></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/overview/feature-boundary/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">功能边界</span></a></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/overview/glossary/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">名称解释</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/getting-started/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">快速入门</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">开发指南</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">开发指南</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">账号</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/account-login/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">账号与登录</span></a></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/third-login/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">客户账号登录</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">设备</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/device/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">设备绑定与管理</span></a></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/device-share/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">设备分享</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">推送</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/push-overview/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">推送概述</span></a></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/push/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">推送接入</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">定制化</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/customization/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">定制概述</span></a></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/custom-services-page/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">自定义云服务与流量</span></a></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/custom-setting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">自定义设备设置</span></a></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/custom-support/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">自定义技术支持</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/guides/ios/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">iOS 编码指南</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">开发者平台</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/developer-platform/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">开发者平台</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="https://reoqoo.github.io/gwiotapi-docs/api/" class="large astro-rmhv4bp6" target="_blank" rel="noopener"><span class="astro-rmhv4bp6">API 参考</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">版本与变更</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/changelog/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">接口变更日志</span></a></li><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/changelog/v2-migration/" aria-current="page" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">2.0 接口变更与迁移指南</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">常见问题</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/gwiotapi-docs/docs/faq/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">常见问题</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><script>(()=>{const label="版本与变更";for(const s of document.querySelectorAll('nav.sidebar details > summary')){const t=(s.querySelector(':scope > .group-label .large')?.textContent||'').trim();if(t===label){s.parentElement.open=true;break;}}})();</script><script type="application/json" id="sl-group-index-links">{"概览":"/gwiotapi-docs/docs/overview/","开发指南":"/gwiotapi-docs/docs/guides/","开发者平台":"/gwiotapi-docs/docs/developer-platform/","版本与变更":"/gwiotapi-docs/docs/changelog/","常见问题":"/gwiotapi-docs/docs/faq/"}</script><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">选择主题</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">深色</option><option value="light" class="astro-2z5xp7gb">浅色</option><option value="auto" selected class="astro-2z5xp7gb">自动</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><nav class="lang-switch astro-lsc3ieks" aria-label="选择语言"><span class="lang-switch__opt astro-lsc3ieks" aria-current="true" lang="zh" title="中文" aria-label="中文">中文</span><a class="lang-switch__opt astro-lsc3ieks" href="/gwiotapi-docs/docs/en/changelog/v2-migration/" hreflang="en" lang="en" title="English" aria-label="English">EN</a></nav></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">本页内容<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">概述</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#升级概览" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">升级概览</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#破坏性变更" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">破坏性变更</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#1-移除-idevice设备入参统一改为-deviceid-string" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">1. 移除 IDevice，设备入参统一改为 deviceId: String</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#2-核心领域模型包名迁移重命名与字段调整" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">2. 核心领域模型包名迁移、重命名与字段调整</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#3-播放器视图-playerview-与-iplayer-变更" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">3. 播放器视图 PlayerView 与 IPlayer 变更</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#4-ios-平台skie-协程互操作与伞型-xcframework" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">4. iOS 平台：SKIE 协程互操作与伞型 XCFramework</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#平台集成与运行时约定" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">平台集成与运行时约定</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#android-端" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Android 端</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#ios-端" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">iOS 端</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#面向-ai-agent-的迁移执行清单" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">面向 AI Agent 的迁移执行清单</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#下一步" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">下一步</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/gwiotapi-docs/docs/bundles/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">本页内容</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">概述</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#升级概览" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">升级概览</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#破坏性变更" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">破坏性变更</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#1-移除-idevice设备入参统一改为-deviceid-string" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">1. 移除 IDevice，设备入参统一改为 deviceId: String</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#2-核心领域模型包名迁移重命名与字段调整" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">2. 核心领域模型包名迁移、重命名与字段调整</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#3-播放器视图-playerview-与-iplayer-变更" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">3. 播放器视图 PlayerView 与 IPlayer 变更</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#4-ios-平台skie-协程互操作与伞型-xcframework" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">4. iOS 平台：SKIE 协程互操作与伞型 XCFramework</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#平台集成与运行时约定" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">平台集成与运行时约定</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#android-端" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Android 端</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#ios-端" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">iOS 端</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#面向-ai-agent-的迁移执行清单" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">面向 AI Agent 的迁移执行清单</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#下一步" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">下一步</span></a></li></ul></nav></starlight-toc><script type="module" src="/gwiotapi-docs/docs/bundles/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="zh" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-u72m6wot">2.0 接口变更与迁移指南</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content markdown-body" data-lightbox-label="图片浏览" data-lightbox-close="关闭图片浏览" data-lightbox-hint="滚轮缩放 · 拖动平移 · 点空白处或按 Esc 关闭"><p>本文介绍 GWIoT SDK 2.0 相对 1.x 版本的对外接口变更、破坏性改动适配方案以及 Android 与 iOS 平台的集成约定，帮助客户 App 开发者与 AI Agent 高效完成升级。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="升级概览">升级概览</h2><a class="sl-anchor-link" href="#升级概览"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “升级概览”</span></a></div>
+<p>GWIoT SDK 2.0 在跨平台架构上完成了能力收口与数据模型统一，对客户 App 的主要影响如下：</p>
+<table>
+<thead>
+<tr>
+<th>变更类别</th>
+<th>核心变化</th>
+<th>影响平台</th>
+<th>是否破坏性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设备入参简化</td>
+<td>移除 <code dir="auto">IDevice</code>，所有设备入参统一为 <code dir="auto">deviceId: String</code></td>
+<td>Android、iOS</td>
+<td>是</td>
+</tr>
+<tr>
+<td>领域模型迁移</td>
+<td><code dir="auto">Device</code>、<code dir="auto">ProductInfo</code>、<code dir="auto">PlatformConfig</code>、<code dir="auto">Solution</code> 与账号模型迁入共享包并调整部分字段</td>
+<td>Android、iOS</td>
+<td>是</td>
+</tr>
+<tr>
+<td>播放器视图与接口</td>
+<td><code dir="auto">PlayerView</code> 改为轻量视图包装类；<code dir="auto">IPlayer</code> 新增 <code dir="auto">takeSnapshot</code></td>
+<td>Android、iOS</td>
+<td>是</td>
+</tr>
+<tr>
+<td>iOS 协程互操作</td>
+<td>开启 SKIE 协程互操作；Swift 调用改用 <code dir="auto">async / await</code>，协议实现改用 <code dir="auto">__</code> 前缀</td>
+<td>iOS</td>
+<td>是</td>
+</tr>
+<tr>
+<td>平台集成要求</td>
+<td>Android 升级至 Java 11；iOS 伞型包内嵌界面资源并新增 <code dir="auto">Info.plist</code> 要求</td>
+<td>Android、iOS</td>
+<td>按需适配</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="破坏性变更">破坏性变更</h2><a class="sl-anchor-link" href="#破坏性变更"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “破坏性变更”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="1-移除-idevice设备入参统一改为-deviceid-string">1. 移除 <code dir="auto">IDevice</code>，设备入参统一改为 <code dir="auto">deviceId: String</code></h3><a class="sl-anchor-link" href="#1-移除-idevice设备入参统一改为-deviceid-string"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “1. 移除 IDevice，设备入参统一改为 deviceId: String”</span></a></div>
+<p>1.x 版本中，客户 App 需要自行实现 <code dir="auto">IDevice</code> 接口并同时传入 <code dir="auto">deviceId</code> 与 <code dir="auto">solution</code>。2.0 起，SDK 内部统一依据 <code dir="auto">deviceId</code> 从缓存设备信息解析所属方案，彻底移除 <code dir="auto">com.gw.gwiotapi.entities.IDevice</code>。</p>
+<p>您可直接删除客户 App 侧自定义的 <code dir="auto">IDevice</code> 包装类，并将以下调用点替换为设备 ID 字符串：</p>
+<table>
+<thead>
+<tr>
+<th>所属组件 / 类型</th>
+<th>1.x 签名或属性</th>
+<th>2.0 签名或属性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">IGWCloudServiceComponent</code></td>
+<td><code dir="auto">openCloudPage(device: IDevice?)</code></td>
+<td><code dir="auto">openCloudPage(deviceId: String?)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IGWTrafficServiceComponent</code></td>
+<td><code dir="auto">openTrafficPage(device: IDevice?)</code></td>
+<td><code dir="auto">openTrafficPage(deviceId: String?)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IAlbumComponent</code></td>
+<td><code dir="auto">openAlbum(device: IDevice? = null, asset: AlbumAsset? = null)</code></td>
+<td><code dir="auto">openAlbum(deviceId: String? = null, asset: AlbumAsset? = null)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IPluginComponent</code></td>
+<td><code dir="auto">openDeviceInfoPage(device: IDevice)</code></td>
+<td><code dir="auto">openDeviceInfoPage(deviceId: String)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IPluginComponent</code></td>
+<td><code dir="auto">openDeviceSettingPage(device: IDevice)</code></td>
+<td><code dir="auto">openDeviceSettingPage(deviceId: String)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IPluginComponent</code></td>
+<td><code dir="auto">getLastSnapshotPath(device: IDevice)</code></td>
+<td><code dir="auto">getLastSnapshotPath(deviceId: String)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IPropComponent</code></td>
+<td><code dir="auto">getIoTProps(device: IDevice)</code></td>
+<td><code dir="auto">getIoTProps(deviceId: String)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IPropComponent</code></td>
+<td><code dir="auto">getCloudPlaybackPermission(device: IDevice)</code></td>
+<td><code dir="auto">getCloudPlaybackPermission(deviceId: String)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IPropComponent</code></td>
+<td><code dir="auto">setPowerStatus(status: Boolean, device: IDevice)</code></td>
+<td><code dir="auto">setPowerStatus(status: Boolean, deviceId: String)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IQRCodeComponent</code></td>
+<td><code dir="auto">getDeviceQrCode(device: IDevice)</code></td>
+<td><code dir="auto">getDeviceQrCode(deviceId: String)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">OpenPluginOption</code></td>
+<td><code dir="auto">OpenPluginOption(device: IDevice)</code>，含 <code dir="auto">device</code>、<code dir="auto">solution</code></td>
+<td><code dir="auto">OpenPluginOption(deviceId: String)</code>，含 <code dir="auto">deviceId</code>，移除 <code dir="auto">solution</code></td>
+</tr>
+<tr>
+<td><code dir="auto">PlaybackOption</code></td>
+<td><code dir="auto">PlaybackOption(device: IDevice, alarmId, startTime)</code></td>
+<td><code dir="auto">PlaybackOption(deviceId: String, alarmId, startTime)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">OpenEventOption</code></td>
+<td><code dir="auto">OpenEventOption(device: IDevice, eventId, startTime)</code></td>
+<td><code dir="auto">OpenEventOption(deviceId: String, eventId, startTime)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">DevShareOption</code></td>
+<td><code dir="auto">DevShareOption(device: IDevice)</code>，含 <code dir="auto">device</code>、<code dir="auto">solution</code></td>
+<td><code dir="auto">DevShareOption(deviceId: String)</code>，含 <code dir="auto">deviceId</code>，移除 <code dir="auto">solution</code></td>
+</tr>
+<tr>
+<td><code dir="auto">DevQRCodePageOption</code></td>
+<td><code dir="auto">DevQRCodePageOption(device: IDevice)</code>，含 <code dir="auto">device</code>、<code dir="auto">solution</code></td>
+<td><code dir="auto">DevQRCodePageOption(deviceId: String)</code>，含 <code dir="auto">deviceId</code>，移除 <code dir="auto">solution</code></td>
+</tr>
+<tr>
+<td><code dir="auto">LivePlayerOption</code></td>
+<td>Android / iOS 构造入参均为 <code dir="auto">device: IDevice</code></td>
+<td>Android / iOS 构造入参均改为 <code dir="auto">deviceId: String</code></td>
+</tr>
+<tr>
+<td><code dir="auto">AlbumAsset</code></td>
+<td><code dir="auto">val device: IDevice</code>、<code dir="auto">val solution: Solution</code></td>
+<td><code dir="auto">val deviceId: String</code>（移除 <code dir="auto">solution</code>）</td>
+</tr>
+<tr>
+<td><code dir="auto">BindEvent</code></td>
+<td><code dir="auto">BindSuccess(device: IDevice, openHome)</code>、<code dir="auto">BindFailed(device: IDevice?, error)</code>、<code dir="auto">BindCancelled(device: IDevice?)</code></td>
+<td><code dir="auto">BindSuccess(deviceId: String, openHome)</code>、<code dir="auto">BindFailed(deviceId: String?, error)</code>、<code dir="auto">BindCancelled(deviceId: String?)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">GWResult</code>（iOS Swift 扩展）</td>
+<td><code dir="auto">GWResult.success(device: IDevice)</code>、<code dir="auto">GWResult.failureD(_:)</code> 返回 <code dir="auto">IDevice</code> 泛型</td>
+<td><code dir="auto">GWResult.success(deviceId: String)</code>、<code dir="auto">GWResult.failureD(_:)</code> 改为 <code dir="auto">NSString</code> 泛型</td>
+</tr>
+</tbody>
+</table>
+<p><strong>迁移示例（Kotlin）</strong>：</p>
+<div class="expressive-code"><link rel="stylesheet" href="/gwiotapi-docs/docs/bundles/ec.w36nc.css"><script type="module" src="/gwiotapi-docs/docs/bundles/ec.0vx5m.js"></script><figure class="frame has-title not-content"><figcaption class="header"><span class="title">1.x</span></figcaption><pre data-language="kotlin"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">val</span><span style="--0:#D6DEEB;--1:#403F53"> device: IDevice </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">queryDeviceCacheFirst</span><span style="--0:#D6DEEB;--1:#403F53">(devId).</span><span style="--0:#C792EA;--1:#8844AE">data</span><span style="--0:#D6DEEB;--1:#403F53"> ?: </span><span style="--0:#C792EA;--1:#8844AE">return</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">GWIoT.</span><span style="--0:#82AAFF;--1:#3B61B0">openHome</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">OpenPluginOption</span><span style="--0:#D6DEEB;--1:#403F53">(device </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> device))</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">GWIoT.</span><span style="--0:#82AAFF;--1:#3B61B0">getIoTProps</span><span style="--0:#D6DEEB;--1:#403F53">(device)</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5D6376">// 2.0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">GWIoT.</span><span style="--0:#82AAFF;--1:#3B61B0">openHome</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">OpenPluginOption</span><span style="--0:#D6DEEB;--1:#403F53">(deviceId </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> devId))</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">GWIoT.</span><span style="--0:#82AAFF;--1:#3B61B0">getIoTProps</span><span style="--0:#D6DEEB;--1:#403F53">(devId)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="val device: IDevice = queryDeviceCacheFirst(devId).data ?: returnGWIoT.openHome(OpenPluginOption(device = device))GWIoT.getIoTProps(device)// 2.0GWIoT.openHome(OpenPluginOption(deviceId = devId))GWIoT.getIoTProps(devId)"><div></div></button></div></figure></div>
+<p><strong>迁移示例（Swift）</strong>：</p>
+<div class="expressive-code"><figure class="frame has-title not-content"><figcaption class="header"><span class="title">1.x</span></figcaption><pre data-language="swift"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">let</span><span style="--0:#D6DEEB;--1:#403F53"> dev </span><span style="--0:#7FDBCA;--1:#096E72">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">GWDevice</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--1:#3B61B0"><span style="--0:#C5E478">solution</span><span style="--0:#82AAFF">: .</span><span style="--0:#C5E478">yoosee</span><span style="--0:#82AAFF">, </span><span style="--0:#C5E478">deviceId</span><span style="--0:#82AAFF">: deviceId</span></span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">GWIoT.</span><span style="--0:#C5E478;--1:#3B61B0">shared</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#C5E478;--1:#3B61B0">openHome</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--1:#3B61B0"><span style="--0:#C5E478">opts</span><span style="--0:#82AAFF">: </span><span style="--0:#C5E478">OpenPluginOption</span></span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--1:#3B61B0"><span style="--0:#C5E478">device</span><span style="--0:#82AAFF">: dev</span></span><span style="--0:#D6DEEB;--1:#403F53">)) { _, _ </span><span style="--0:#C792EA;--1:#8844AE">in</span><span style="--0:#D6DEEB;--1:#403F53"> }</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5D6376">// 2.0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">Task</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">_ </span><span style="--0:#7FDBCA;--1:#096E72">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">try</span><span style="--0:#7FDBCA;--1:#096E72">?</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">await</span><span style="--0:#D6DEEB;--1:#403F53"> GWIoT.</span><span style="--0:#C5E478;--1:#3B61B0">shared</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#C5E478;--1:#3B61B0">openHome</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--1:#3B61B0"><span style="--0:#C5E478">opts</span><span style="--0:#82AAFF">: </span><span style="--0:#C5E478">OpenPluginOption</span></span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--1:#3B61B0"><span style="--0:#C5E478">deviceId</span><span style="--0:#82AAFF">: deviceId</span></span><span style="--0:#D6DEEB;--1:#403F53">))</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="let dev = GWDevice(solution: .yoosee, deviceId: deviceId)GWIoT.shared.openHome(opts: OpenPluginOption(device: dev)) { _, _ in }// 2.0Task {    _ = try? await GWIoT.shared.openHome(opts: OpenPluginOption(deviceId: deviceId))}"><div></div></button></div></figure></div>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="2-核心领域模型包名迁移重命名与字段调整">2. 核心领域模型包名迁移、重命名与字段调整</h3><a class="sl-anchor-link" href="#2-核心领域模型包名迁移重命名与字段调整"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “2. 核心领域模型包名迁移、重命名与字段调整”</span></a></div>
+<p>2.0 将设备、产品、平台配置与账号领域模型收口至共享层。Android / Kotlin 侧必须更新 <code dir="auto">import</code> 语句；iOS 侧除模型重命名外，也需同步适配字段类型与可空性变化。</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="类型与包路径对照表">类型与包路径对照表</h4><a class="sl-anchor-link" href="#类型与包路径对照表"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “类型与包路径对照表”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>1.x 全限定类名</th>
+<th>2.0 全限定类名</th>
+<th>iOS Swift 类型名变化</th>
+<th>受影响的公开接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">com.gw.gwiotapi.entities.Device</code></td>
+<td><code dir="auto">com.gwell.kmpsaas.db.entity.Device</code></td>
+<td>仍为 <code dir="auto">Device</code></td>
+<td><code dir="auto">IGWDevManagerComponent</code>、<code dir="auto">IHostSettingService</code>、<code dir="auto">IHostSupportService</code></td>
+</tr>
+<tr>
+<td><code dir="auto">com.gw.gwiotapi.entities.ProductInfo</code></td>
+<td><code dir="auto">com.gwell.kmpsaas.db.entity.GWIoTProductInfo</code></td>
+<td><code dir="auto">ProductInfo</code> → <code dir="auto">GWIoTProductInfo</code></td>
+<td><code dir="auto">productList</code>、<code dir="auto">queryProductList()</code>、<code dir="auto">queryProductListCacheFirst()</code>、<code dir="auto">openBind(product:)</code>、<code dir="auto">Device.productInfo</code></td>
+</tr>
+<tr>
+<td><code dir="auto">com.gw.gwiotapi.entities.PlatformConfig</code></td>
+<td><code dir="auto">com.gwell.kmpsaas.db.entity.GWIoTPlatformConfig</code></td>
+<td><code dir="auto">PlatformConfig</code> → <code dir="auto">GWIoTPlatformConfig</code></td>
+<td><code dir="auto">IGWInitializeComponent.getPlatformConfig()</code></td>
+</tr>
+<tr>
+<td><code dir="auto">com.gw.gwiotapi.entities.Solution</code></td>
+<td><code dir="auto">com.gwell.kmpsaas.db.domain.Solution</code></td>
+<td>仍为 <code dir="auto">Solution</code></td>
+<td><code dir="auto">Device.solution</code>、<code dir="auto">GWIoTProductInfo.solution</code></td>
+</tr>
+<tr>
+<td><code dir="auto">com.gw.gwiotapi.entities.UserLoginInfo</code> / <code dir="auto">IUserLoginInfo</code></td>
+<td><code dir="auto">com.gwell.kmpsaas.accountmgr.entities.LoginEntity</code></td>
+<td><code dir="auto">UserLoginInfo</code> → <code dir="auto">LoginEntity</code></td>
+<td><code dir="auto">User.loginInfo</code>、<code dir="auto">IGWAccountRegisterComponent.register(...)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">com.gw.gwiotapi.entities.UserProfileInfo</code> / <code dir="auto">IUserProfileInfo</code></td>
+<td><code dir="auto">com.gwell.kmpsaas.accountmgr.entities.UserInfoEntity</code></td>
+<td><code dir="auto">UserProfileInfo</code> → <code dir="auto">UserInfoEntity</code></td>
+<td><code dir="auto">User.profileInfo</code></td>
+</tr>
+<tr>
+<td><code dir="auto">Device.Relation</code>、<code dir="auto">Device.PropertiesOption</code>、<code dir="auto">Device.CloudStatusOption</code></td>
+<td><code dir="auto">com.gw.gwiotapi.entities.Relation</code>、<code dir="auto">PropertiesOption</code>、<code dir="auto">CloudStatusOption</code></td>
+<td>提升为顶层枚举，不再嵌套在 <code dir="auto">Device</code> 下</td>
+<td>设备关系与属性位域判断</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h4"><h4 id="字段与方法签名变化">字段与方法签名变化</h4><a class="sl-anchor-link" href="#字段与方法签名变化"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “字段与方法签名变化”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>模型 / 接口</th>
+<th>1.x</th>
+<th>2.0</th>
+<th>适配建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">Device.remarkName</code></td>
+<td><code dir="auto">String</code>（非空）</td>
+<td><code dir="auto">String?</code>（可空）</td>
+<td>读取时做判空或兜底（如 <code dir="auto">device.remarkName ?: ""</code>）</td>
+</tr>
+<tr>
+<td><code dir="auto">Device.relation</code></td>
+<td><code dir="auto">Device.Relation</code> 枚举</td>
+<td><code dir="auto">Int?</code></td>
+<td>与 <code dir="auto">Relation.Master.rawValue</code>（<code dir="auto">1</code>）或 <code dir="auto">Relation.Shared.rawValue</code>（<code dir="auto">2</code>）比较</td>
+</tr>
+<tr>
+<td><code dir="auto">Device.saas.permission</code></td>
+<td><code dir="auto">String</code></td>
+<td><code dir="auto">Long?</code></td>
+<td>建议直接使用扩展属性 <code dir="auto">device.permissions</code> 获取 <code dir="auto">Set&lt;PermissionType&gt;</code></td>
+</tr>
+<tr>
+<td><code dir="auto">GWIoTProductInfo</code></td>
+<td>含 <code dir="auto">multiButtonConfig</code> / <code dir="auto">MultiButtonConfig</code></td>
+<td>已移除</td>
+<td>移除对该字段的引用；内部枚举改为 <code dir="auto">GWIoTProductInfo.BindType</code> 等</td>
+</tr>
+<tr>
+<td><code dir="auto">User.expireTime</code>、<code dir="auto">UserToken.expireTime</code></td>
+<td><code dir="auto">String</code></td>
+<td><code dir="auto">Long?</code>（Unix 秒时间戳）</td>
+<td>改为按整型秒时间戳解析，移除字符串转整型逻辑</td>
+</tr>
+<tr>
+<td><code dir="auto">IGWAccountManagerComponent.modifyUserInfo</code></td>
+<td><code dir="auto">modifyUserInfo(nick: String?, avatarUrl: String?)</code></td>
+<td><code dir="auto">modifyUserInfo(nick: String?, headUrl: String?)</code></td>
+<td>使用具名参数的 Kotlin 代码与 Swift 调用方将 <code dir="auto">avatarUrl</code> 改为 <code dir="auto">headUrl</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意</strong>：<code dir="auto">User</code> 仍保留 <code dir="auto">userId</code>、<code dir="auto">accessId</code>、<code dir="auto">accessToken</code>、<code dir="auto">expireTime</code>、<code dir="auto">terminalId</code>、<code dir="auto">area</code>、<code dir="auto">regRegion</code>、<code dir="auto">nick</code>、<code dir="auto">headUrl</code>、<code dir="auto">email</code>、<code dir="auto">showId</code>、<code dir="auto">mobile</code>、<code dir="auto">mobileArea</code> 等顶层只读属性，常规读取业务无需直接穿透访问 <code dir="auto">loginInfo</code> 或 <code dir="auto">profileInfo</code>。</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="3-播放器视图-playerview-与-iplayer-变更">3. 播放器视图 <code dir="auto">PlayerView</code> 与 <code dir="auto">IPlayer</code> 变更</h3><a class="sl-anchor-link" href="#3-播放器视图-playerview-与-iplayer-变更"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “3. 播放器视图 PlayerView 与 IPlayer 变更”</span></a></div>
+<p>2.0 将播放器核心能力收口至 GWIoT KMP 统一接口，视图所有权模型同步调整为<strong>播放器拥有、客户 App 借用</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>变更项</th>
+<th>1.x</th>
+<th>2.0</th>
+<th>适配说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">PlayerView</code>（Android）</td>
+<td><code dir="auto">open class PlayerView : FrameLayout</code></td>
+<td><code dir="auto">class PlayerView(val view: View)</code></td>
+<td>不再继承 <code dir="auto">FrameLayout</code>；客户 App 直接将 <code dir="auto">playerView.view</code> 添加到自有容器，不要继承、创建或自行释放</td>
+</tr>
+<tr>
+<td><code dir="auto">PlayerView</code>（iOS）</td>
+<td><code dir="auto">PlayerView(val view: UIView)</code>，含 <code dir="auto">videoIndex</code>、<code dir="auto">pixelSize</code></td>
+<td><code dir="auto">PlayerView(val view: UIView)</code></td>
+<td>保持通过 <code dir="auto">.view</code> 取得 <code dir="auto">UIView</code> 并贴入容器；释放由 <code dir="auto">player.release()</code> 统一管理</td>
+</tr>
+<tr>
+<td><code dir="auto">PlayerView.videoIndex</code> / <code dir="auto">pixelSize</code></td>
+<td>存在（实际未读写）</td>
+<td>已移除</td>
+<td>删除相关监听或引用</td>
+</tr>
+<tr>
+<td><code dir="auto">IPlayer.takeSnapshot</code></td>
+<td>无</td>
+<td>新增 <code dir="auto">suspend fun takeSnapshot(savePath: String): GWResult&lt;String&gt;</code></td>
+<td>若客户 App 实现了自定义 <code dir="auto">IPlayer</code> 需补充该方法；调用方需确保保存目录已存在</td>
+</tr>
+<tr>
+<td><code dir="auto">IGWPlayerComponent.getMediaPlayer</code></td>
+<td>返回不支持错误</td>
+<td>已接入 KMP 媒体播放器实现</td>
+<td>可直接用于云录像等媒体流播放</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div class="sl-heading-wrapper level-h3"><h3 id="4-ios-平台skie-协程互操作与伞型-xcframework">4. iOS 平台：SKIE 协程互操作与伞型 XCFramework</h3><a class="sl-anchor-link" href="#4-ios-平台skie-协程互操作与伞型-xcframework"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “4. iOS 平台：SKIE 协程互操作与伞型 XCFramework”</span></a></div>
+<p>2.0 起，iOS 端 <code dir="auto">GWIoTApi</code> 以<strong>静态伞型 XCFramework</strong> 交付（OEM 变体版本号带 <code dir="auto">-OEM</code> 后缀，内置 Compose Multiplatform 资源），并开启 SKIE <code dir="auto">coroutinesInterop</code>。这带来两项 Swift 编译期变化：</p>
+<ol>
+<li><strong>Swift 调用 <code dir="auto">suspend</code> 接口改用 <code dir="auto">async / await</code></strong>：
+1.x 中常用的无前缀 <code dir="auto">completionHandler:</code> 写法不再作为默认导出形态，请迁移至 Swift Concurrency，并配合 <code dir="auto">gwiot_swiftResult(of:)</code> 替代 <code dir="auto">gwiot_handleCb(_:_:)</code>。</li>
+</ol>
+<div class="expressive-code"><figure class="frame has-title not-content"><figcaption class="header"><span class="title">1.x</span></figcaption><pre data-language="swift"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">GWIoT.</span><span style="--0:#C5E478;--1:#3B61B0">shared</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#C5E478;--1:#3B61B0">uploadPushToken</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--1:#3B61B0"><span style="--0:#C5E478">token</span><span style="--0:#82AAFF">: apnsToken</span></span><span style="--0:#D6DEEB;--1:#403F53">) { result, err </span><span style="--0:#C792EA;--1:#8844AE">in</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">switch</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">gwiot_handleCb</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">result, err</span><span style="--0:#D6DEEB;--1:#403F53">) {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">case</span><span style="--0:#D6DEEB;--1:#403F53"> .</span><span style="--0:#C5E478;--1:#3B61B0">success</span><span style="--0:#C792EA;--1:#8844AE">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">break</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">case</span><span style="--0:#D6DEEB;--1:#403F53"> .</span><span style="--0:#C5E478;--1:#3B61B0">failure</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C792EA;--1:#8844AE">let</span><span style="--0:#82AAFF;--1:#3B61B0"> error</span><span style="--0:#D6DEEB;--1:#403F53">)</span><span style="--0:#C792EA;--1:#8844AE">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">error</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5D6376">// 2.0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">Task</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">do</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">let</span><span style="--0:#D6DEEB;--1:#403F53"> result </span><span style="--0:#7FDBCA;--1:#096E72">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">try</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">await</span><span style="--0:#D6DEEB;--1:#403F53"> GWIoT.</span><span style="--0:#C5E478;--1:#3B61B0">shared</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#C5E478;--1:#3B61B0">uploadPushToken</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--1:#3B61B0"><span style="--0:#C5E478">token</span><span style="--0:#82AAFF">: apnsToken</span></span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">switch</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">gwiot_swiftResult</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--1:#3B61B0"><span style="--0:#C5E478">of</span><span style="--0:#82AAFF">: result</span></span><span style="--0:#D6DEEB;--1:#403F53">) {</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">case</span><span style="--0:#D6DEEB;--1:#403F53"> .</span><span style="--0:#C5E478;--1:#3B61B0">success</span><span style="--0:#C792EA;--1:#8844AE">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">            </span><span style="--0:#C792EA;--1:#8844AE">break</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">case</span><span style="--0:#D6DEEB;--1:#403F53"> .</span><span style="--0:#C5E478;--1:#3B61B0">failure</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C792EA;--1:#8844AE">let</span><span style="--0:#82AAFF;--1:#3B61B0"> error</span><span style="--0:#D6DEEB;--1:#403F53">)</span><span style="--0:#C792EA;--1:#8844AE">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">            </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">error</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">} </span><span style="--0:#C792EA;--1:#8844AE">catch</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">error</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="GWIoT.shared.uploadPushToken(token: apnsToken) { result, err in    switch gwiot_handleCb(result, err) {    case .success:        break    case .failure(let error):        print(error)    }}// 2.0Task {    do {        let result = try await GWIoT.shared.uploadPushToken(token: apnsToken)        switch gwiot_swiftResult(of: result) {        case .success:            break        case .failure(let error):            print(error)        }    } catch {        print(error)    }}"><div></div></button></div></figure></div>
+<ol start="2">
+<li><strong>Swift 实现客户侧回调协议（含 <code dir="auto">suspend</code> 方法）改用 <code dir="auto">__</code> 前缀与 <code dir="auto">@Sendable</code></strong>：
+当客户 App 在 Swift 中实现 <code dir="auto">IHostAccountService</code>、<code dir="auto">IHostSupportService</code> 等包含 Kotlin <code dir="auto">suspend</code> 方法的协议时，方法名需加 <code dir="auto">__</code> 前缀且回调闭包带 <code dir="auto">@Sendable</code> 标注：</li>
+</ol>
+<div class="expressive-code"><figure class="frame has-title not-content"><figcaption class="header"><span class="title">1.x</span></figcaption><pre data-language="swift"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">class</span><span style="--0:#D6DEEB;--1:#403F53"> MyHostAccountService: </span><span style="--0:#C5E478;--1:#3B61B0">IHostAccountService </span><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">func</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">onRequestUserC2CInfo</span><span style="--0:#D9F5DD;--1:#111111">(</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#82AAFF;--1:#3B61B0">completionHandler</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C792EA;--1:#8844AE">@escaping</span><span style="--0:#D6DEEB;--1:#403F53"> (GWResult&lt;UserC2CInfo&gt;</span><span style="--0:#7FDBCA;--1:#096E72">?</span><span style="--0:#D6DEEB;--1:#403F53">, (</span><span style="--0:#C792EA;--1:#8844AE">any</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">Error</span><span style="--0:#D6DEEB;--1:#403F53">)</span><span style="--0:#7FDBCA;--1:#096E72">?</span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--0:#7FDBCA;--1:#096E72">-&gt;</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">Void</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#D6DEEB;--1:#403F53"> { </span><span style="--0:#7FDBCA;--1:#096E72">...</span><span style="--0:#D6DEEB;--1:#403F53"> }</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5D6376">// 2.0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">class</span><span style="--0:#D6DEEB;--1:#403F53"> MyHostAccountService: </span><span style="--0:#C5E478;--1:#3B61B0">IHostAccountService </span><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">func</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">__onRequestUserC2CInfo</span><span style="--0:#D9F5DD;--1:#111111">(</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#82AAFF;--1:#3B61B0">completionHandler</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C792EA;--1:#8844AE">@escaping</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">@Sendable</span><span style="--0:#D6DEEB;--1:#403F53"> (GWResult&lt;UserC2CInfo&gt;</span><span style="--0:#7FDBCA;--1:#096E72">?</span><span style="--0:#D6DEEB;--1:#403F53">, (</span><span style="--0:#C792EA;--1:#8844AE">any</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">Error</span><span style="--0:#D6DEEB;--1:#403F53">)</span><span style="--0:#7FDBCA;--1:#096E72">?</span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--0:#7FDBCA;--1:#096E72">-&gt;</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">Void</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#D6DEEB;--1:#403F53"> { </span><span style="--0:#7FDBCA;--1:#096E72">...</span><span style="--0:#D6DEEB;--1:#403F53"> }</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="class MyHostAccountService: IHostAccountService {    func onRequestUserC2CInfo(        completionHandler: @escaping (GWResult<UserC2CInfo>?, (any Error)?) -> Void    ) { ... }}// 2.0class MyHostAccountService: IHostAccountService {    func __onRequestUserC2CInfo(        completionHandler: @escaping @Sendable (GWResult<UserC2CInfo>?, (any Error)?) -> Void    ) { ... }}"><div></div></button></div></figure></div>
+<ol start="3">
+<li><strong>同名类型消歧</strong>：
+若客户 App 的其他模块也定义了 <code dir="auto">DeviceEntity</code> 等与导出模型同名的类型，在 Swift 中请添加模块前缀（如 <code dir="auto">YourModule.DeviceEntity</code>）以避免编译歧义。</li>
+</ol>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="平台集成与运行时约定">平台集成与运行时约定</h2><a class="sl-anchor-link" href="#平台集成与运行时约定"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “平台集成与运行时约定”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="android-端">Android 端</h3><a class="sl-anchor-link" href="#android-端"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Android 端”</span></a></div>
+<ul>
+<li><strong>Java 版本升级</strong>：GWIoT SDK 2.0 字节码目标已由 Java 8 升级为 <strong>Java 11</strong>，客户 App 的 <code dir="auto">compileOptions</code> 与 Kotlin <code dir="auto">jvmTarget</code> 需对齐至 11。</li>
+<li><strong>内置页面 Activity 清单合并</strong>：SDK 通过自身 <code dir="auto">AndroidManifest.xml</code> 声明了 <code dir="auto">GwiotAlbumActivity</code>、<code dir="auto">YooseeAlbumActivity</code> 与 <code dir="auto">GwiotWebViewActivity</code>（均 <code dir="auto">exported=false</code>）。若客户 App 对 <code dir="auto">&lt;activity&gt;</code> 使用了 <code dir="auto">tools:node="replace"</code>，请显式保留这些组件声明。</li>
+<li><strong>相册与联网权限</strong>：SDK 仅在清单中声明 <code dir="auto">INTERNET</code>、<code dir="auto">READ_MEDIA_IMAGES</code>、<code dir="auto">READ_MEDIA_VIDEO</code> 与 <code dir="auto">READ_EXTERNAL_STORAGE</code>（<code dir="auto">maxSdkVersion=32</code>），运行时权限申请仍由客户 App 负责。</li>
+<li><strong>事件主线程契约</strong>：订阅 <code dir="auto">propsChanged</code> 等 <code dir="auto">LiveEvent</code> 时，建议在主线程更新 UI；外部不得在后台线程并发写入事件对象。</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="ios-端">iOS 端</h3><a class="sl-anchor-link" href="#ios-端"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “iOS 端”</span></a></div>
+<ul>
+<li><strong><code dir="auto">Info.plist</code> 必填配置</strong>：
+<ul>
+<li>使用内置相册功能前，必须在 <code dir="auto">Info.plist</code> 中声明 <code dir="auto">NSPhotoLibraryUsageDescription</code> 与 <code dir="auto">NSPhotoLibraryAddUsageDescription</code>，缺失时系统会直接终止进程。</li>
+<li>建议新增 <code dir="auto">&lt;key&gt;CADisableMinimumFrameDurationOnPhone&lt;/key&gt;&lt;true/&gt;</code>，保障内嵌页面在高刷新率设备上的渲染帧率。</li>
+</ul>
+</li>
+<li><strong>Podfile 清理</strong>：2.0 伞型包已包含内嵌页面及资源。若此前 <code dir="auto">Podfile</code> 中曾单独引入 <code dir="auto">ComposeApp</code>，升级时请移除。</li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="面向-ai-agent-的迁移执行清单">面向 AI Agent 的迁移执行清单</h2><a class="sl-anchor-link" href="#面向-ai-agent-的迁移执行清单"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “面向 AI Agent 的迁移执行清单”</span></a></div>
+<p>如果您使用 AI Agent 协助完成客户 App 的 1.x 至 2.0 升级，可按以下顺序执行并逐项验收：</p>
+<ol>
+<li><strong>升级构建与平台配置</strong>：
+<ul>
+<li>Android：确认 <code dir="auto">sourceCompatibility</code>、<code dir="auto">targetCompatibility</code>、<code dir="auto">jvmTarget</code> 均为 <code dir="auto">11</code>。</li>
+<li>iOS：更新 <code dir="auto">GWIoTApi</code> 依赖至 <code dir="auto">2.0.x-OEM</code>，移除独立的 <code dir="auto">ComposeApp</code> Pod，补齐 <code dir="auto">Info.plist</code> 三个配置项。</li>
+</ul>
+</li>
+<li><strong>清除 <code dir="auto">IDevice</code> 并替换设备入参</strong>：
+<ul>
+<li>全局检索 <code dir="auto">IDevice</code>，删除客户 App 侧自定义实现类。</li>
+<li>按上文「设备入参对照表」将所有 <code dir="auto">device:</code> / <code dir="auto">OpenPluginOption(device = ...)</code> / <code dir="auto">BindEvent.*.device</code> 替换为 <code dir="auto">deviceId</code>。</li>
+</ul>
+</li>
+<li><strong>更新模型导入与字段访问</strong>：
+<ul>
+<li>Android / Kotlin：按「类型与包路径对照表」批量替换 <code dir="auto">import</code>。</li>
+<li>双端：将 <code dir="auto">ProductInfo</code> 替换为 <code dir="auto">GWIoTProductInfo</code>、<code dir="auto">PlatformConfig</code> 替换为 <code dir="auto">GWIoTPlatformConfig</code>、<code dir="auto">UserLoginInfo</code> 替换为 <code dir="auto">LoginEntity</code>、<code dir="auto">avatarUrl</code> 替换为 <code dir="auto">headUrl</code>。</li>
+<li>检查 <code dir="auto">device.remarkName</code> 判空、<code dir="auto">device.relation</code> 与 <code dir="auto">Relation.*.rawValue</code> 比较，以及 <code dir="auto">expireTime</code> 改为 <code dir="auto">Long?</code> 后的计算逻辑。</li>
+</ul>
+</li>
+<li><strong>更新播放器集成</strong>：
+<ul>
+<li>移除 <code dir="auto">PlayerView.videoIndex</code> 与 <code dir="auto">PlayerView.pixelSize</code> 引用；Android 侧取消对 <code dir="auto">PlayerView</code> 的继承，改用 <code dir="auto">playerView.view</code> 挂载至容器。</li>
+</ul>
+</li>
+<li><strong>完成 iOS Swift 协程适配</strong>：
+<ul>
+<li>将 <code dir="auto">GWIoT.shared.*</code> 的旧版 <code dir="auto">completionHandler:</code> 调用替换为 <code dir="auto">Task { try await ... }</code> 与 <code dir="auto">gwiot_swiftResult(of:)</code>。</li>
+<li>为实现 <code dir="auto">IHost*Service</code> 中 <code dir="auto">suspend</code> 方法的 Swift 回调添加 <code dir="auto">__</code> 前缀和 <code dir="auto">@Sendable</code>。</li>
+</ul>
+</li>
+<li><strong>编译前静态自检</strong>：
+<ul>
+<li>确认工程中不再残留旧符号：<code dir="auto">IDevice</code>、<code dir="auto">com.gw.gwiotapi.entities.Device</code>、<code dir="auto">com.gw.gwiotapi.entities.ProductInfo</code>、<code dir="auto">com.gw.gwiotapi.entities.PlatformConfig</code>、<code dir="auto">com.gw.gwiotapi.entities.Solution</code>、<code dir="auto">UserLoginInfo</code>、<code dir="auto">UserProfileInfo</code>、<code dir="auto">multiButtonConfig</code>、<code dir="auto">gwiot_handleCb</code>、<code dir="auto">videoIndex</code>、<code dir="auto">pixelSize</code>。</li>
+</ul>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="下一步">下一步</h2><a class="sl-anchor-link" href="#下一步"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “下一步”</span></a></div>
+<ul>
+<li>查看完整的接口签名与字段说明：<a href="https://reoqoo.github.io/gwiotapi-docs/api/">API 参考</a></li>
+<li>查阅 iOS Swift 调用与结果处理约定：<a href="/gwiotapi-docs/docs/guides/ios/">iOS 编码指南</a></li>
+<li>查阅各模块接入指南：<a href="/gwiotapi-docs/docs/guides/">开发指南</a></li>
+<li>查看历史版本记录：<a href="/gwiotapi-docs/docs/changelog/">接口变更日志</a></li>
+</ul>
+</div><script type="module">function e(){let e=document.querySelector(`.sl-markdown-content`);if(!e||e.dataset.lightboxReady===`true`)return;e.dataset.lightboxReady=`true`,e.classList.add(`has-lightbox`);let t={label:e.dataset.lightboxLabel||`Image viewer`,close:e.dataset.lightboxClose||`Close`,hint:e.dataset.lightboxHint||``},n=null,r=null,i=null,a=null,o=null,s=1,c=0,l=0,u=null,d=new Map,f=null,p=null,m=!1;function h(){if(n=document.createElement(`div`),n.className=`img-lightbox`,n.hidden=!0,n.setAttribute(`role`,`dialog`),n.setAttribute(`aria-modal`,`true`),n.setAttribute(`aria-label`,t.label),r=document.createElement(`div`),r.className=`img-lightbox__stage`,i=document.createElement(`img`),i.className=`img-lightbox__img`,i.decoding=`async`,i.draggable=!1,a=document.createElement(`p`),a.className=`img-lightbox__caption`,a.hidden=!0,o=document.createElement(`button`),o.type=`button`,o.className=`img-lightbox__close`,o.setAttribute(`aria-label`,t.close),o.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,r.append(i),n.append(r),t.hint){let e=document.createElement(`p`);e.className=`img-lightbox__hint`,e.textContent=t.hint,n.append(e)}n.append(o,a),document.body.append(n),n.addEventListener(`click`,D),n.addEventListener(`wheel`,S,{passive:!1}),n.addEventListener(`dblclick`,C),r.addEventListener(`pointerdown`,w),r.addEventListener(`pointermove`,T),r.addEventListener(`pointerup`,E),r.addEventListener(`pointercancel`,E)}let g=e=>Math.min(8,Math.max(1,e));function _(){i.style.transform=`translate3d(${c}px, ${l}px, 0) scale(${s})`}function v(){let e=i.getBoundingClientRect(),t=Math.max(0,(e.width-r.clientWidth)/2),n=Math.max(0,(e.height-r.clientHeight)/2);c=Math.min(t,Math.max(-t,c)),l=Math.min(n,Math.max(-n,l))}function y(){_(),v(),_()}function b(){s=1,c=0,l=0,y()}function x(e,t,n){let i=g(s*e);if(i===s)return;let a=r.getBoundingClientRect(),o=(t??a.left+a.width/2)-(a.left+a.width/2),u=(n??a.top+a.height/2)-(a.top+a.height/2),d=i/s;c=o-(o-c)*d,l=u-(u-l)*d,s=i,y()}function S(e){e.preventDefault(),x(Math.exp(-e.deltaY*.0022),e.clientX,e.clientY)}function C(e){e.preventDefault(),x((s>1.05?1:2.5)/s,e.clientX,e.clientY)}function w(e){if(!o.contains(e.target)){if(d.set(e.pointerId,{x:e.clientX,y:e.clientY}),m=!1,d.size===1)f={x:e.clientX,y:e.clientY,tx:c,ty:l},p=null;else if(d.size===2){f=null;let[e,t]=[...d.values()];p={dist:Math.hypot(e.x-t.x,e.y-t.y),scale:s}}try{r.setPointerCapture(e.pointerId)}catch{}}}function T(e){let t=d.get(e.pointerId);if(!t)return;if(t.x=e.clientX,t.y=e.clientY,d.size>=2&&p){let[e,t]=[...d.values()],n=Math.hypot(e.x-t.x,e.y-t.y);p.dist>0&&n>0&&(m=!0,x(p.scale*(n/p.dist)/s,(e.x+t.x)/2,(e.y+t.y)/2));return}if(!f)return;let n=e.clientX-f.x,r=e.clientY-f.y;Math.abs(n)+Math.abs(r)>3&&(m=!0),c=f.tx+n,l=f.ty+r,y()}function E(e){if(d.has(e.pointerId)){if(d.delete(e.pointerId),d.size===0)f=null,p=null;else if(d.size===1){let[e]=[...d.values()];f={x:e.x,y:e.y,tx:c,ty:l},p=null}}}function D(e){m?m=!1:e.target!==i&&j()}function O(e){n&&!n.hidden&&(e.key===`Escape`?(e.preventDefault(),j()):e.key===`0`?x(1/s):e.key===`+`||e.key===`=`?x(1.25):(e.key===`-`||e.key===`_`)&&x(.8))}function k(){n&&!n.hidden&&y()}function A(e){n||h(),u=e,i.src=e.currentSrc||e.src,i.alt=e.alt||``;let t=(e.alt||``).trim();a.textContent=t,a.hidden=!t,n.hidden=!1,document.documentElement.classList.add(`img-lightbox-open`),b(),o.focus({preventScroll:!0})}function j(){if(!n||n.hidden)return;n.hidden=!0,document.documentElement.classList.remove(`img-lightbox-open`),d.clear(),f=null,p=null,m=!1;let e=u;u=null,e&&document.contains(e)&&e.focus({preventScroll:!0})}e.addEventListener(`click`,t=>{let n=t.target instanceof Element?t.target.closest(`img`):null;n&&e.contains(n)&&(t.defaultPrevented||(t.preventDefault(),A(n)))}),document.addEventListener(`keydown`,O),window.addEventListener(`resize`,k)}e();</script><footer class="sl-flex astro-jo6i4kqk"><div class="meta sl-flex astro-jo6i4kqk"></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/gwiotapi-docs/docs/changelog/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">上一页<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">接口变更日志</span></span></a><a href="/gwiotapi-docs/docs/faq/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">下一页<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">常见问题</span></span></a></div><div class="site-footer astro-jo6i4kqk"><nav class="more astro-jo6i4kqk" aria-labelledby="site-footer-more"><p class="more-heading astro-jo6i4kqk" id="site-footer-more">更多</p><ul class="astro-jo6i4kqk"><li class="astro-jo6i4kqk"><a href="https://github.com/reoqoo/gwiotapi" target="_blank" rel="noopener noreferrer" class="astro-jo6i4kqk">GitHub</a></li><li class="astro-jo6i4kqk"><a href="https://yoosee.com/business.html#biz-apply-anchor" target="_blank" rel="noopener noreferrer" class="astro-jo6i4kqk">成为合作伙伴</a></li></ul></nav><p class="copyright astro-jo6i4kqk">© 2026 Shenzhen Gwell Times Technology Co., Ltd. All rights reserved.</p></div></footer></div></div></main></div></div></div></div></body></html>
